@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seu Treino — Plano 4 Semanas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --bg4: #222222;
+    --orange: #ff6b2b;
+    --orange-dim: rgba(255,107,43,0.15);
+    --green: #00c97a;
+    --green-dim: rgba(0,201,122,0.12);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59,130,246,0.12);
+    --text: #f0f0f0;
+    --text2: #888;
+    --text3: #555;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--orange);
+  }
+  .logo span { color: var(--text2); font-size: 14px; font-family: 'Barlow', sans-serif; font-weight: 400; letter-spacing: 0; margin-left: 10px; }
+  .profile-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: 40px; padding: 6px 14px;
+    font-size: 13px; color: var(--text2);
+  }
+  .profile-chip strong { color: var(--text); }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  /* WEEK SELECTOR */
+  .week-section { margin-bottom: 2rem; }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--text3);
+    margin-bottom: 12px;
+  }
+  .week-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  .week-tab {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+    cursor: pointer; transition: all .2s; position: relative; overflow: hidden;
+  }
+  .week-tab::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--orange);
+    opacity: 0; transition: opacity .2s;
+  }
+  .week-tab.active { border-color: var(--orange); background: var(--orange-dim); }
+  .week-tab.active::before { opacity: 1; }
+  .week-tab:hover:not(.active) { border-color: var(--border2); background: var(--bg4); }
+  .wt-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; color: var(--text3); line-height: 1;
+    transition: color .2s;
+  }
+  .week-tab.active .wt-num { color: var(--orange); }
+  .wt-label { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 4px; }
+  .wt-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .wt-rest {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 10px; background: var(--bg4);
+    border-radius: 20px; padding: 3px 10px;
+    font-size: 11px; color: var(--text2);
+  }
+  .week-tab.active .wt-rest { background: rgba(255,107,43,0.2); color: var(--orange); }
+  .wt-rest-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text3);
+  }
+  .week-tab.active .wt-rest-dot { background: var(--orange); }
+
+  /* DAY NAV */
+  .day-nav { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .day-btn {
+    flex: 1; min-width: 80px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 10px; cursor: pointer;
+    transition: all .2s; text-align: center;
+  }
+  .day-btn:hover:not(.active) { border-color: var(--border2); }
+  .day-btn.active { border-color: var(--green); background: var(--green-dim); }
+  .db-day { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--text3); }
+  .db-name { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 3px; }
+  .db-type {
+    font-size: 10px; margin-top: 5px; padding: 2px 8px;
+    border-radius: 20px; display: inline-block;
+  }
+  .db-type.forca { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  .db-type.cardio { background: rgba(0,201,122,0.15); color: var(--green); }
+  .db-type.hiit { background: rgba(255,107,43,0.15); color: var(--orange); }
+
+  /* WORKOUT PANEL */
+  .workout-panel { animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .panel-header {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  }
+  .ph-left {}
+  .ph-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 1px;
+    color: var(--text); line-height: 1.1;
+  }
+  .ph-sub { font-size: 13px; color: var(--text2); margin-top: 6px; }
+  .ph-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .badge {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    border: 1px solid var(--border2); color: var(--text2);
+  }
+  .badge.accent { border-color: var(--orange); color: var(--orange); background: var(--orange-dim); }
+  .ph-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 1.5rem; text-align: center; }
+  .ps-item {}
+  .ps-val { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange); line-height: 1; }
+  .ps-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* EXERCISE SECTIONS */
+  .ex-section { margin-bottom: 1.5rem; }
+  .ex-section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--text3);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .ex-section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .ex-grid { display: flex; flex-direction: column; gap: 8px; }
+  .ex-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px;
+    transition: border-color .2s;
+  }
+  .ex-card:hover { border-color: var(--border2); }
+  .ex-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; color: var(--text3); min-width: 28px;
+    text-align: center;
+  }
+  .ex-info { flex: 1; }
+  .ex-name { font-size: 15px; font-weight: 500; color: var(--text); }
+  .ex-equip { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .ex-sets { font-size: 13px; color: var(--text2); font-weight: 500; }
+  .ex-sets strong { color: var(--orange); }
+  .rest-btn {
+    background: transparent; border: 1px solid var(--border2);
+    border-radius: 8px; padding: 8px 14px;
+    color: var(--text2); font-size: 12px; font-family: 'Barlow', sans-serif;
+    cursor: pointer; transition: all .2s; white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .rest-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+  .rest-btn svg { width: 14px; height: 14px; }
+
+  /* RUN SECTION */
+  .run-struct { display: flex; flex-direction: column; gap: 6px; }
+  .run-step {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .run-time {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 600; color: var(--orange);
+    min-width: 75px;
+  }
+  .run-desc { font-size: 14px; color: var(--text); }
+  .run-intensity {
+    margin-left: auto; font-size: 11px; padding: 2px 8px;
+    border-radius: 20px;
+  }
+  .int-low { background: rgba(0,201,122,0.12); color: var(--green); }
+  .int-mid { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .int-high { background: rgba(255,107,43,0.15); color: var(--orange); }
+
+  /* RUN STATS */
+  .run-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .rs-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+  }
+  .rs-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--text3); }
+  .rs-val { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--green); margin-top: 4px; }
+
+  /* HIIT SECTION */
+  .hiit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hiit-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hiit-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--orange-dim); border: 1px solid rgba(255,107,43,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .hiit-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .hiit-timing { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* TIP */
+  .tip-box {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 16px; margin-top: 1.5rem;
+    font-size: 13px; color: var(--text2); line-height: 1.6;
+  }
+  .tip-box strong { color: var(--orange); }
+
+  /* TIMER MODAL */
+  .timer-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; opacity: 0; pointer-events: none;
+    transition: opacity .25s;
+  }
+  .timer-overlay.open { opacity: 1; pointer-events: all; }
+  .timer-modal {
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 24px; padding: 2.5rem 2rem;
+    width: 340px; text-align: center;
+    transform: scale(0.9); transition: transform .25s;
+  }
+  .timer-overlay.open .timer-modal { transform: scale(1); }
+  .timer-ex-name {
+    font-size: 13px; color: var(--text2); margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .timer-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: 16px;
+  }
+  .timer-ring {
+    position: relative; width: 180px; height: 180px;
+    margin: 0 auto 1.5rem;
+  }
+  .timer-ring svg { width: 180px; height: 180px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--bg4); stroke-width: 6; }
+  .ring-prog {
+    fill: none; stroke: var(--green); stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 502;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset .95s linear, stroke .3s;
+  }
+  .timer-num {
+    position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px; color: var(--text);
+    letter-spacing: 2px; line-height: 1;
+  }
+  .timer-controls { display: flex; gap: 10px; justify-content: center; }
+  .tc-btn {
+    flex: 1; padding: 12px;
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: 10px; color: var(--text); font-size: 14px;
+    font-family: 'Barlow', sans-serif; cursor: pointer;
+    transition: all .15s; font-weight: 500;
+  }
+  .tc-btn:hover { background: var(--bg4); }
+  .tc-btn.primary { background: var(--green); border-color: var(--green); color: #000; }
+  .tc-btn.primary:hover { opacity: .9; }
+  .tc-btn.danger { border-color: rgba(239,68,68,0.4); color: #f87171; }
+  .tc-btn.danger:hover { background: rgba(239,68,68,0.1); }
+
+  /* FINISHED */
+  .timer-done {
+    display: none; flex-direction: column; align-items: center; gap: 8px;
+    padding: 1rem 0;
+  }
+  .timer-done.show { display: flex; }
+  .done-icon { font-size: 48px; }
+  .done-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 1px; color: var(--green);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    background: var(--bg4); border-radius: 20px; height: 4px;
+    margin-top: 12px; overflow: hidden;
+  }
+  .progress-bar { height: 4px; border-radius: 20px; background: var(--orange); transition: width .3s; }
+
+  @media (max-width: 700px) {
+    .week-tabs { grid-template-columns: repeat(2, 1fr); }
+    .panel-header { flex-direction: column; }
+    .ph-stats { grid-template-columns: repeat(3, auto); }
+    .hiit-grid { grid-template-columns: 1fr; }
+    .run-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">PLANO <span>4 semanas · em casa</span></div>
+  <div class="profile-chip">
+    <strong>1,88–1,95m · 85–90kg</strong> &nbsp;·&nbsp; Ex-atleta basquete
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- WEEK SELECTOR -->
+  <div class="week-section">
+    <div class="section-title">Selecione a semana</div>
+    <div class="week-tabs">
+      <div class="week-tab active" onclick="selectWeek(0)">
+        <div class="wt-num">01</div>
+        <div class="wt-label">Adaptação</div>
+        <div class="wt-sub">Volume baixo · Retomada segura</div>
+        <div class="wt-rest"><span class="wt-rest-dot"></span>Descanso: 90s</div>
+      </div>
+      <div class="week-tab" onclick="selectWeek(1)">
+        <div class="wt-num">02</div>
+        <div class="wt-label">Progressão</div>
+        <div class="wt-sub">Volume crescente · +1 série</div>
+        <div class="wt-rest"><span class="wt-rest-dot"></span>Descanso: 75s</div>
+      </div>
+      <div class="week-tab" onclick="selectWeek(2)">
+        <div class="wt-num">03</div>
+        <div class="wt-label">Intensidade</div>
+        <div class="wt-sub">Volume completo · Mais carga</div>
+        <div class="wt-rest"><span class="wt-rest-dot"></span>Descanso: 60s</div>
+      </div>
+      <div class="week-tab" onclick="selectWeek(3)">
+        <div class="wt-num">04</div>
+        <div class="wt-label">Pico</div>
+        <div class="wt-sub">Ritmo completo · Máximo esforço</div>
+        <div class="wt-rest"><span class="wt-rest-dot"></span>Descanso: 45s</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK PROGRESS -->
+  <div style="margin-bottom:1.5rem">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+      <span style="font-size:12px;color:var(--text3)">Progresso do plano</span>
+      <span id="prog-label" style="font-size:12px;color:var(--orange)">Semana 1 de 4</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="prog-bar" style="width:25%"></div>
+    </div>
+  </div>
+
+  <!-- DAY NAV -->
+  <div class="section-title">Selecione o dia</div>
+  <div class="day-nav">
+    <div class="day-btn active" onclick="selectDay(0)">
+      <div class="db-day">Seg</div>
+      <div class="db-name">Empurrar</div>
+      <div class="db-type forca">Força</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(1)">
+      <div class="db-day">Ter</div>
+      <div class="db-name">Corrida</div>
+      <div class="db-type cardio">Cardio</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(2)">
+      <div class="db-day">Qua</div>
+      <div class="db-name">Pernas</div>
+      <div class="db-type forca">Força</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(3)">
+      <div class="db-day">Qui</div>
+      <div class="db-name">Puxar</div>
+      <div class="db-type forca">Força</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(4)">
+      <div class="db-day">Sex</div>
+      <div class="db-name">HIIT+Run</div>
+      <div class="db-type hiit">Full body</div>
+    </div>
+  </div>
+
+  <div id="workout-panel" class="workout-panel"></div>
+
+</main>
+
+<!-- TIMER MODAL -->
+<div class="timer-overlay" id="timerOverlay" onclick="closeTimerOutside(event)">
+  <div class="timer-modal" id="timerModal">
+    <div class="timer-ex-name" id="timerExName">Flexão de braço</div>
+    <div class="timer-label">Descanso entre séries</div>
+    <div class="timer-ring">
+      <svg viewBox="0 0 180 180">
+        <circle class="ring-bg" cx="90" cy="90" r="80"/>
+        <circle class="ring-prog" id="ringProg" cx="90" cy="90" r="80"/>
+      </svg>
+      <div class="timer-num" id="timerNum">90</div>
+    </div>
+    <div id="timerDone" class="timer-done">
+      <div class="done-icon">✓</div>
+      <div class="done-text">Próxima série!</div>
+    </div>
+    <div class="timer-controls" id="timerControls">
+      <button class="tc-btn" onclick="addTime(15)">+15s</button>
+      <button class="tc-btn primary" id="pauseBtn" onclick="togglePause()">Pausar</button>
+      <button class="tc-btn danger" onclick="closeTimer()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WEEKS = [
+  { label: 'Semana 1 · Adaptação', rest: 90, desc: 'Foco em técnica e reativação muscular. Sem forçar demais.' },
+  { label: 'Semana 2 · Progressão', rest: 75, desc: 'Aumento de volume. O corpo já está se adaptando.' },
+  { label: 'Semana 3 · Intensidade', rest: 60, desc: 'Volume completo. Adicione mais livros na bolsa.' },
+  { label: 'Semana 4 · Pico', rest: 45, desc: 'Ritmo máximo. Menor descanso, maior queima.' }
+];
+
+const DAYS = [
+  // SEG - EMPURRAR
+  [
+    {
+      title: 'Segunda — Empurrar',
+      subtitle: 'Peito · Ombros · Tríceps',
+      duration: ['45 min','48 min','52 min','55 min'],
+      totalEx: 6,
+      tip: 'Para sua altura, faça flexões com as mãos um pouco mais abertas. Garante amplitude total no movimento.',
+      sections: [
+        {
+          label: 'Aquecimento',
+          exercises: [
+            { name: 'Rotação de ombros', equip: 'Sem equipamento', icon: '🔄', sets: [['2','15 cada'],['2','15 cada'],['2','15 cada'],['2','15 cada']] },
+            { name: 'Flexão de cotovelo com galão', equip: 'Galão 5L', icon: '💧', sets: [['2','10'],['2','10'],['2','10'],['2','10']] },
+            { name: 'Polichinelo', equip: 'Sem equipamento', icon: '🏃', sets: [['2','30s'],['2','30s'],['2','30s'],['2','30s']] }
+          ]
+        },
+        {
+          label: 'Exercícios Principais',
+          exercises: [
+            { name: 'Flexão de braço (push-up)', equip: 'Sem equipamento', icon: '💪', sets: [['3','10'],['3','12'],['4','12'],['4','15']] },
+            { name: 'Flexão com pés elevados', equip: 'Cadeira ou sofá', icon: '⬆️', sets: [['2','8'],['3','10'],['3','10'],['3','12']] },
+            { name: 'Press de ombro com galões', equip: '2× galão 5L', icon: '🏋️', sets: [['3','10'],['3','12'],['3','12'],['4','12']] },
+            { name: 'Flexão diamante (tríceps)', equip: 'Sem equipamento', icon: '💎', sets: [['2','8'],['3','10'],['3','10'],['3','12']] },
+            { name: 'Elevação lateral com galões', equip: '2× galão 5L', icon: '↔️', sets: [['2','12'],['3','13'],['3','15'],['3','15']] },
+            { name: 'Tríceps no chão (dip adaptado)', equip: 'Cadeira', icon: '🪑', sets: [['2','10'],['3','12'],['3','12'],['3','12']] }
+          ]
+        },
+        {
+          label: 'Core',
+          exercises: [
+            { name: 'Prancha', equip: 'Sem equipamento', icon: '🧱', sets: [['2','30s'],['3','35s'],['3','40s'],['3','45s']] },
+            { name: 'Crunch bicicleta', equip: 'Sem equipamento', icon: '🚲', sets: [['2','15'],['3','18'],['3','20'],['3','20']] }
+          ]
+        }
+      ]
+    },
+    // TER - CORRIDA
+    {
+      title: 'Terça — Corrida',
+      subtitle: 'Condicionamento aeróbico',
+      type: 'run',
+      tip: 'Semana 1 e 2: não ligue para o ritmo. O objetivo é reacostumar o corpo. Só aumente intensidade na semana 3.',
+      runs: [
+        {
+          stats: { duracao: '30 min', distancia: '4 km', ritmo: '60–65%' },
+          steps: [
+            { time: '0–5 min', desc: 'Aquecimento: caminhada rápida', int: 'low' },
+            { time: '5–15 min', desc: 'Trote muito leve — ritmo de conversa', int: 'low' },
+            { time: '15–22 min', desc: 'Corrida moderada (65% do esforço)', int: 'mid' },
+            { time: '22–27 min', desc: 'Trote leve novamente', int: 'low' },
+            { time: '27–30 min', desc: 'Caminhada — desaquecimento', int: 'low' }
+          ]
+        },
+        {
+          stats: { duracao: '35 min', distancia: '4–5 km', ritmo: '65–70%' },
+          steps: [
+            { time: '0–5 min', desc: 'Caminhada rápida de aquecimento', int: 'low' },
+            { time: '5–10 min', desc: 'Trote leve (60% do esforço)', int: 'low' },
+            { time: '10–22 min', desc: 'Corrida moderada (70% do esforço)', int: 'mid' },
+            { time: '22–27 min', desc: 'Trote leve de recuperação', int: 'low' },
+            { time: '27–32 min', desc: 'Corrida moderada (70%)', int: 'mid' },
+            { time: '32–35 min', desc: 'Caminhada — desaquecimento', int: 'low' }
+          ]
+        },
+        {
+          stats: { duracao: '38 min', distancia: '5 km', ritmo: '70–75%' },
+          steps: [
+            { time: '0–5 min', desc: 'Caminhada rápida', int: 'low' },
+            { time: '5–12 min', desc: 'Corrida moderada (70%)', int: 'mid' },
+            { time: '12–20 min', desc: 'Corrida mais forte (75%)', int: 'high' },
+            { time: '20–25 min', desc: 'Trote de recuperação', int: 'low' },
+            { time: '25–33 min', desc: 'Corrida moderada (70%)', int: 'mid' },
+            { time: '33–38 min', desc: 'Desaquecimento — caminhada', int: 'low' }
+          ]
+        },
+        {
+          stats: { duracao: '40 min', distancia: '5–6 km', ritmo: '75%' },
+          steps: [
+            { time: '0–5 min', desc: 'Caminhada rápida', int: 'low' },
+            { time: '5–15 min', desc: 'Corrida consistente (75%)', int: 'mid' },
+            { time: '15–20 min', desc: 'Ligeira aceleração (80%)', int: 'high' },
+            { time: '20–30 min', desc: 'Corrida forte mantida (75%)', int: 'mid' },
+            { time: '30–35 min', desc: 'Sprint final 30s depois trote', int: 'high' },
+            { time: '35–40 min', desc: 'Desaquecimento — caminhada', int: 'low' }
+          ]
+        }
+      ]
+    },
+    // QUA - PERNAS
+    {
+      title: 'Quarta — Pernas + Core',
+      subtitle: 'Glúteos · Quadríceps · Panturrilha · Estabilidade',
+      duration: ['50 min','55 min','58 min','60 min'],
+      totalEx: 6,
+      tip: 'Com sua altura, sua amplitude de agachamento é enorme — isso é uma vantagem. Desça sempre até as coxas ficarem paralelas ao chão.',
+      sections: [
+        {
+          label: 'Aquecimento',
+          exercises: [
+            { name: 'Agachamento livre (sem peso)', equip: 'Sem equipamento', icon: '⬇️', sets: [['2','15'],['2','15'],['2','15'],['2','15']] },
+            { name: 'Avanço alternado no lugar', equip: 'Sem equipamento', icon: '🦵', sets: [['2','10 cada'],['2','10 cada'],['2','10 cada'],['2','10 cada']] },
+            { name: 'Elevação de panturrilha', equip: 'Sem equipamento', icon: '🦶', sets: [['2','20'],['2','20'],['2','20'],['2','20']] }
+          ]
+        },
+        {
+          label: 'Exercícios Principais',
+          exercises: [
+            { name: 'Agachamento com galões', equip: '2× galão 5L', icon: '🏋️', sets: [['3','10'],['3','12'],['4','12'],['4','12']] },
+            { name: 'Avanço andando com galões', equip: '2× galão 5L', icon: '🚶', sets: [['3','8 cada'],['3','10 cada'],['3','10 cada'],['3','12 cada']] },
+            { name: 'Agachamento sumô com bolsa', equip: 'Bolsa com livros', icon: '📚', sets: [['3','10'],['3','12'],['3','12'],['3','12']] },
+            { name: 'Step-up no degrau com galões', equip: 'Degrau + galões', icon: '🪜', sets: [['2','8 cada'],['3','10 cada'],['3','10 cada'],['3','10 cada']] },
+            { name: 'Agachamento unilateral assistido', equip: 'Parede ou cadeira', icon: '🦿', sets: [['2','6 cada'],['3','8 cada'],['3','8 cada'],['3','10 cada']] },
+            { name: 'Salto ao degrau (explosão)', equip: 'Degrau firme', icon: '💥', sets: [['2','6'],['3','8'],['3','8'],['3','10']] }
+          ]
+        },
+        {
+          label: 'Core',
+          exercises: [
+            { name: 'Prancha lateral', equip: 'Sem equipamento', icon: '🧱', sets: [['2','25s cada'],['3','30s cada'],['3','30s cada'],['3','35s cada']] },
+            { name: 'Dead bug', equip: 'Sem equipamento', icon: '🐛', sets: [['2','8 cada'],['3','10 cada'],['3','10 cada'],['3','12 cada']] },
+            { name: 'Elevação de pernas deitado', equip: 'Sem equipamento', icon: '🦵', sets: [['2','10'],['3','12'],['3','12'],['3','15']] }
+          ]
+        }
+      ]
+    },
+    // QUI - PUXAR
+    {
+      title: 'Quinta — Puxar',
+      subtitle: 'Costas · Bíceps · Lombar',
+      duration: ['45 min','52 min','55 min','60 min'],
+      totalEx: 6,
+      tip: 'Para a remada com cabo de vassoura: prenda a bolsa pesada no centro, segure as pontas e execute o movimento como remada baixa. Funciona muito bem!',
+      sections: [
+        {
+          label: 'Aquecimento',
+          exercises: [
+            { name: 'Rotação de tronco com cabo de vassoura', equip: 'Cabo de vassoura', icon: '🧹', sets: [['2','15 cada'],['2','15 cada'],['2','15 cada'],['2','15 cada']] },
+            { name: 'Remada simulada (leve)', equip: 'Cabo de vassoura + bolsa', icon: '🚣', sets: [['2','10'],['2','10'],['2','10'],['2','10']] },
+            { name: 'Giro de ombro para trás', equip: 'Sem equipamento', icon: '🔄', sets: [['2','15'],['2','15'],['2','15'],['2','15']] }
+          ]
+        },
+        {
+          label: 'Exercícios Principais',
+          exercises: [
+            { name: 'Remada curvada com galões', equip: '2× galão 5L', icon: '💧', sets: [['3','10'],['4','12'],['4','12'],['4','15']] },
+            { name: 'Remada unilateral (apoio na cadeira)', equip: 'Galão 5L + cadeira', icon: '🪑', sets: [['3','10 cada'],['3','12 cada'],['3','12 cada'],['4','12 cada']] },
+            { name: 'Barra fixa ou remada com vassoura+bolsa', equip: 'Barra fixa / vassoura', icon: '🧹', sets: [['3','máx'],['3','máx'],['3','máx'],['4','máx']] },
+            { name: 'Rosca direta com galões', equip: '2× galão 5L', icon: '💪', sets: [['3','12'],['3','15'],['3','15'],['4','15']] },
+            { name: 'Rosca martelo com galões', equip: '2× galão 5L', icon: '🔨', sets: [['3','10'],['3','12'],['3','12'],['3','15']] },
+            { name: 'Superman (extensão lombar)', equip: 'Sem equipamento', icon: '🦸', sets: [['3','12'],['3','15'],['3','15'],['3','15']] }
+          ]
+        },
+        {
+          label: 'Core',
+          exercises: [
+            { name: 'Bird-dog', equip: 'Sem equipamento', icon: '🐦', sets: [['3','8 cada'],['3','10 cada'],['3','10 cada'],['3','10 cada']] },
+            { name: 'Prancha', equip: 'Sem equipamento', icon: '🧱', sets: [['3','35s'],['3','40s'],['3','45s'],['3','45s']] }
+          ]
+        }
+      ]
+    },
+    // SEX - HIIT + RUN
+    {
+      title: 'Sexta — HIIT + Corrida',
+      subtitle: 'Full body · Queima de gordura · Condicionamento',
+      type: 'hiit',
+      tip: 'Esse é o dia mais intenso. A combinação HIIT + tiros de corrida é o coração da queima de gordura. Hidrate-se bem antes.',
+      hiit: [
+        { name: 'Burpee', icon: '💥', timing: '40s esforço / 20s descanso' },
+        { name: 'Agachamento com salto', icon: '🦘', timing: '40s esforço / 20s descanso' },
+        { name: 'Flexão explosiva', icon: '💪', timing: '40s esforço / 20s descanso' },
+        { name: 'Avanço alternado rápido', icon: '🏃', timing: '40s esforço / 20s descanso' },
+        { name: 'Mountain climber', icon: '🧗', timing: '40s esforço / 20s descanso' },
+        { name: 'Toque no ombro em prancha', icon: '✋', timing: '40s esforço / 20s descanso' }
+      ],
+      rounds: [2, 2, 3, 3],
+      runs: [
+        {
+          stats: { duracao: '10 min', tiros: '2 tiros', descanso: '90s entre tiros' },
+          steps: [
+            { time: '0–2 min', desc: 'Trote de aquecimento', int: 'low' },
+            { time: '2–4 min', desc: 'Sprint 75% do esforço', int: 'high' },
+            { time: '4–6 min', desc: 'Caminhada ativa de recuperação', int: 'low' },
+            { time: '6–8 min', desc: 'Sprint 75% do esforço', int: 'high' },
+            { time: '8–10 min', desc: 'Caminhada — desaquecimento', int: 'low' }
+          ]
+        },
+        {
+          stats: { duracao: '12 min', tiros: '3 tiros', descanso: '75s entre tiros' },
+          steps: [
+            { time: '0–2 min', desc: 'Trote de aquecimento', int: 'low' },
+            { time: '2–4 min', desc: 'Sprint 80%', int: 'high' },
+            { time: '4–6 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '6–8 min', desc: 'Sprint 80%', int: 'high' },
+            { time: '8–10 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '10–12 min', desc: 'Sprint final + desaquecimento', int: 'high' }
+          ]
+        },
+        {
+          stats: { duracao: '15 min', tiros: '4 tiros', descanso: '60s entre tiros' },
+          steps: [
+            { time: '0–2 min', desc: 'Trote de aquecimento', int: 'low' },
+            { time: '2–4 min', desc: 'Sprint 85%', int: 'high' },
+            { time: '4–5 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '5–7 min', desc: 'Sprint 85%', int: 'high' },
+            { time: '7–8 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '8–10 min', desc: 'Sprint 85%', int: 'high' },
+            { time: '10–11 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '11–13 min', desc: 'Sprint final 85%', int: 'high' },
+            { time: '13–15 min', desc: 'Desaquecimento', int: 'low' }
+          ]
+        },
+        {
+          stats: { duracao: '18 min', tiros: '5 tiros', descanso: '45s entre tiros' },
+          steps: [
+            { time: '0–2 min', desc: 'Trote de aquecimento', int: 'low' },
+            { time: '2–4 min', desc: 'Sprint 90%', int: 'high' },
+            { time: '4–5 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '5–7 min', desc: 'Sprint 90%', int: 'high' },
+            { time: '7–8 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '8–10 min', desc: 'Sprint 90%', int: 'high' },
+            { time: '10–11 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '11–13 min', desc: 'Sprint 90%', int: 'high' },
+            { time: '13–14 min', desc: 'Caminhada ativa', int: 'low' },
+            { time: '14–16 min', desc: 'Sprint FINAL — tudo!', int: 'high' },
+            { time: '16–18 min', desc: 'Desaquecimento', int: 'low' }
+          ]
+        }
+      ]
+    }
+  ]
+];
+
+let currentWeek = 0;
+let currentDay = 0;
+
+function selectWeek(w) {
+  currentWeek = w;
+  document.querySelectorAll('.week-tab').forEach((t,i) => t.classList.toggle('active', i===w));
+  const pcts = ['25%','50%','75%','100%'];
+  document.getElementById('prog-bar').style.width = pcts[w];
+  document.getElementById('prog-label').textContent = `Semana ${w+1} de 4`;
+  renderPanel();
+}
+
+function selectDay(d) {
+  currentDay = d;
+  document.querySelectorAll('.day-btn').forEach((b,i) => b.classList.toggle('active', i===d));
+  renderPanel();
+}
+
+function renderPanel() {
+  const w = currentWeek;
+  const day = DAYS[0][currentDay];
+  const rest = WEEKS[w].rest;
+  let html = '';
+
+  if (day.type === 'run') {
+    const run = day.runs[w];
+    html += `<div class="panel-header">
+      <div class="ph-left">
+        <div class="ph-title">${day.title}</div>
+        <div class="ph-sub">${day.subtitle}</div>
+        <div class="ph-badges">
+          <span class="badge">${WEEKS[w].label}</span>
+          <span class="badge accent">${WEEKS[w].desc}</span>
+        </div>
+      </div>
+    </div>`;
+    html += `<div class="run-stats">
+      <div class="rs-card"><div class="rs-label">Duração</div><div class="rs-val">${run.stats.duracao}</div></div>
+      <div class="rs-card"><div class="rs-label">Distância</div><div class="rs-val">${run.stats.distancia}</div></div>
+      <div class="rs-card"><div class="rs-label">Intensidade</div><div class="rs-val" style="font-size:20px;margin-top:8px">${run.stats.ritmo}</div></div>
+    </div>`;
+    html += `<div class="ex-section"><div class="ex-section-title">Estrutura da corrida</div><div class="run-struct">`;
+    run.steps.forEach(s => {
+      const intClass = s.int==='low'?'int-low':s.int==='mid'?'int-mid':'int-high';
+      const intLabel = s.int==='low'?'Leve':s.int==='mid'?'Moderado':'Forte';
+      html += `<div class="run-step">
+        <div class="run-time">${s.time}</div>
+        <div class="run-desc">${s.desc}</div>
+        <div class="run-intensity ${intClass}">${intLabel}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    html += `<div class="tip-box"><strong>Dica:</strong> ${day.tip}</div>`;
+
+  } else if (day.type === 'hiit') {
+    const run = day.runs[w];
+    const rounds = day.rounds[w];
+    html += `<div class="panel-header">
+      <div class="ph-left">
+        <div class="ph-title">${day.title}</div>
+        <div class="ph-sub">${day.subtitle}</div>
+        <div class="ph-badges">
+          <span class="badge">${WEEKS[w].label}</span>
+          <span class="badge accent">${rounds} rodadas de circuito</span>
+        </div>
+      </div>
+      <div class="ph-stats">
+        <div class="ps-item"><div class="ps-val">${rounds}</div><div class="ps-label">Rodadas</div></div>
+        <div class="ps-item"><div class="ps-val">${run.stats.tiros}</div><div class="ps-label">Tiros corrida</div></div>
+        <div class="ps-item"><div class="ps-val">${run.stats.duracao}</div><div class="ps-label">Corrida</div></div>
+      </div>
+    </div>`;
+    html += `<div class="ex-section"><div class="ex-section-title">Circuito HIIT · ${rounds} rodadas · 2 min descanso entre rodadas</div>`;
+    html += `<div class="hiit-grid">`;
+    day.hiit.forEach(e => {
+      html += `<div class="hiit-card">
+        <div class="hiit-icon">${e.icon}</div>
+        <div>
+          <div class="hiit-name">${e.name}</div>
+          <div class="hiit-timing">${e.timing}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    html += `<div class="ex-section"><div class="ex-section-title">Tiros de corrida após circuito</div>`;
+    html += `<div class="run-struct" style="margin-bottom:6px">
+      <div class="run-step" style="background:var(--orange-dim);border-color:rgba(255,107,43,0.3)">
+        <div class="run-time" style="color:var(--orange)">${run.stats.duracao}</div>
+        <div class="run-desc">${run.stats.tiros} · ${run.stats.descanso}</div>
+      </div>
+    </div>`;
+    run.steps.forEach(s => {
+      const intClass = s.int==='low'?'int-low':s.int==='mid'?'int-mid':'int-high';
+      const intLabel = s.int==='low'?'Leve':s.int==='mid'?'Moderado':'Sprint';
+      html += `<div class="run-step">
+        <div class="run-time">${s.time}</div>
+        <div class="run-desc">${s.desc}</div>
+        <div class="run-intensity ${intClass}">${intLabel}</div>
+      </div>`;
+    });
+    html += `</div>`;
+    html += `<div class="tip-box"><strong>Dica:</strong> ${day.tip}</div>`;
+
+  } else {
+    const dur = day.duration ? day.duration[w] : '50 min';
+    let totalEx = 0;
+    day.sections.forEach(s => { if(s.label !== 'Aquecimento' && s.label !== 'Core') totalEx += s.exercises.length; });
+    html += `<div class="panel-header">
+      <div class="ph-left">
+        <div class="ph-title">${day.title}</div>
+        <div class="ph-sub">${day.subtitle}</div>
+        <div class="ph-badges">
+          <span class="badge">${WEEKS[w].label}</span>
+          <span class="badge accent">Descanso ${rest}s entre séries</span>
+          <span class="badge">${WEEKS[w].desc}</span>
+        </div>
+      </div>
+      <div class="ph-stats">
+        <div class="ps-item"><div class="ps-val">${dur}</div><div class="ps-label">Duração</div></div>
+        <div class="ps-item"><div class="ps-val">${rest}s</div><div class="ps-label">Descanso</div></div>
+        <div class="ps-item"><div class="ps-val">${day.sections.reduce((a,s)=>a+s.exercises.length,0)}</div><div class="ps-label">Exercícios</div></div>
+      </div>
+    </div>`;
+    day.sections.forEach(section => {
+      html += `<div class="ex-section"><div class="ex-section-title">${section.label}</div><div class="ex-grid">`;
+      section.exercises.forEach((ex, idx) => {
+        const setInfo = ex.sets[w];
+        const setsLabel = `<strong>${setInfo[0]} séries</strong> × ${setInfo[1]}`;
+        html += `<div class="ex-card">
+          <div class="ex-num">${idx+1}</div>
+          <div style="font-size:20px">${ex.icon}</div>
+          <div class="ex-info">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-equip">${ex.equip}</div>
+          </div>
+          <div class="ex-sets">${setsLabel}</div>
+          <button class="rest-btn" onclick="startTimer(${rest}, '${ex.name.replace(/'/g,"\\'")}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Timer ${rest}s
+          </button>
+        </div>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `<div class="tip-box"><strong>Dica:</strong> ${day.tip}</div>`;
+  }
+
+  document.getElementById('workout-panel').innerHTML = html;
+}
+
+// TIMER
+let timerInterval = null;
+let timerTotal = 90;
+let timerLeft = 90;
+let isPaused = false;
+const CIRCUMFERENCE = 2 * Math.PI * 80;
+
+function startTimer(secs, exName) {
+  clearInterval(timerInterval);
+  timerTotal = secs;
+  timerLeft = secs;
+  isPaused = false;
+  document.getElementById('timerExName').textContent = exName;
+  document.getElementById('timerNum').textContent = secs;
+  document.getElementById('timerDone').classList.remove('show');
+  document.getElementById('timerControls').style.display = 'flex';
+  document.getElementById('pauseBtn').textContent = 'Pausar';
+  updateRing(secs, secs);
+  document.getElementById('timerOverlay').classList.add('open');
+  runTimer();
+}
+
+function runTimer() {
+  timerInterval = setInterval(() => {
+    if (isPaused) return;
+    timerLeft--;
+    document.getElementById('timerNum').textContent = timerLeft;
+    updateRing(timerLeft, timerTotal);
+    if (timerLeft <= 0) {
+      clearInterval(timerInterval);
+      document.getElementById('timerNum').textContent = '0';
+      document.getElementById('timerDone').classList.add('show');
+      document.getElementById('timerControls').style.display = 'none';
+      document.getElementById('ringProg').style.stroke = 'var(--green)';
+      playBeep();
+    }
+  }, 1000);
+}
+
+function updateRing(left, total) {
+  const pct = left / total;
+  const offset = CIRCUMFERENCE * (1 - pct);
+  const ring = document.getElementById('ringProg');
+  ring.style.strokeDashoffset = offset;
+  if (pct > 0.5) ring.style.stroke = 'var(--green)';
+  else if (pct > 0.25) ring.style.stroke = '#facc15';
+  else ring.style.stroke = 'var(--orange)';
+}
+
+function addTime(s) {
+  timerLeft = Math.min(timerLeft + s, timerTotal + s);
+  timerTotal = Math.max(timerTotal, timerLeft);
+  document.getElementById('timerNum').textContent = timerLeft;
+  updateRing(timerLeft, timerTotal);
+}
+
+function togglePause() {
+  isPaused = !isPaused;
+  document.getElementById('pauseBtn').textContent = isPaused ? 'Retomar' : 'Pausar';
+}
+
+function closeTimer() {
+  clearInterval(timerInterval);
+  document.getElementById('timerOverlay').classList.remove('open');
+}
+
+function closeTimerOutside(e) {
+  if (e.target === document.getElementById('timerOverlay')) closeTimer();
+}
+
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 150, 300].forEach(delay => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = 880;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + delay/1000);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay/1000 + 0.3);
+      osc.start(ctx.currentTime + delay/1000);
+      osc.stop(ctx.currentTime + delay/1000 + 0.3);
+    });
+  } catch(e) {}
+}
+
+renderPanel();
+</script>
+</body>
+</html>
